@@ -1,0 +1,169 @@
+[
+  {
+    "collection": "Superpowers",
+    "recipes": [
+      {
+        "title": "Değişikliği küçük adımlara böl",
+        "trigger": "Birden fazla bileşeni etkileyen yeni bir özellik için uygulama planı gerektiğinde.",
+        "steps": [
+          "Kullanıcının göreceği sonucu ve kapsam dışında kalacak işleri yaz.",
+          "Değişecek bileşenleri ve birbirlerine hangi veriyi aktardıklarını belirle.",
+          "İşi bağımlılık sırasına koy ve her adım için gözlenebilir bir kabul ölçütü seç."
+        ],
+        "check": "Her gereksinimi bir adımla ve o adımın sonucunu sınayacak bir örnekle eşleştir."
+      },
+      {
+        "title": "Hatanın kök nedenini bul",
+        "trigger": "Bir hata tekrarlandığında veya daha önce çalışan bir özellik bozulduğunda.",
+        "steps": [
+          "Hatayı gösteren en kısa işlem dizisini ve beklenen sonucu kaydet.",
+          "Çalışan örnekle bozuk örneğin girdilerini ve ara sonuçlarını karşılaştır.",
+          "İlk farkın görüldüğü yerde tek bir varsayımı tek değişkenle sına.",
+          "Nedeni doğrulayınca düzeltmeyi o noktada yap."
+        ],
+        "check": "Aynı adımlarla hatanın giderildiğini ve çalışan örneğin davranışının korunduğunu doğrula."
+      },
+      {
+        "title": "Önce başarısız olan testi yaz",
+        "trigger": "Bir hatanın tekrarını önlemek veya yeni davranışı test güdümlü geliştirmek gerektiğinde.",
+        "steps": [
+          "Beklenen davranışı tek bir örnekle sınayan küçük bir test yaz.",
+          "Testin beklenen nedenle başarısız olduğunu gözle.",
+          "Testi geçirecek en küçük değişikliği yap.",
+          "Test geçince tekrarlanan kodu sadeleştir."
+        ],
+        "check": "Sadeleştirmeden sonra yeni örneğin ve ilgili eski testlerin geçtiğini doğrula."
+      },
+      {
+        "title": "Kod incelemesinde davranış değişikliklerini bul",
+        "trigger": "Kod incelemesi sırasında bir değişikliğin mevcut davranışı bozma riski araştırıldığında.",
+        "steps": [
+          "Beklenen davranışı değişiklik öncesi ve sonrası akışla karşılaştır.",
+          "Boş girdi, tekrar deneme ve yarıda kesilme durumlarını incele.",
+          "Her bulguya tetikleyen girdiyi, görülen sonucu ve kullanıcıya etkisini ekle."
+        ],
+        "check": "En ciddi bulguyu küçük bir örnekle yeniden üret ve doğrulanamayan şüpheleri ayrı belirt."
+      },
+      {
+        "title": "Tamamlanan işi güncel sonuçlarla doğrula",
+        "trigger": "Bir düzeltmenin tamamlandığı veya testlerin geçtiği raporlanmadan önce.",
+        "steps": [
+          "Her başarı iddiası için sonucu doğrudan gösterecek bir kontrol seç.",
+          "Son değişiklikten sonra bu kontrolleri tekrarla.",
+          "Tüm çıktıyı inceleyip hata, atlanan test ve kapsam dışı kalan durumları ayır."
+        ],
+        "check": "Raporlanan her sonucu güncel bir gözlemle eşleştir ve denenmeyen durumları açıkça belirt."
+      }
+    ]
+  },
+  {
+    "collection": "SwiftUI Expert",
+    "recipes": [
+      {
+        "title": "SwiftUI durumunu tek kaynaktan yönet",
+        "trigger": "SwiftUI formunda değişen değer ana ekrana yansımadığında veya eski değer geri geldiğinde.",
+        "steps": [
+          "Değerin hangi görünümde oluşturulduğunu ve nerelerde değiştiğini izle.",
+          "Paylaşılan değeri onu yöneten en yakın ortak üst görünümde tut.",
+          "Okuyan alt görünüme değeri, düzenleyen alt görünüme aynı değere bağlı bir bağ ver."
+        ],
+        "check": "Değeri değiştirip görünümü yeniden aç ve ilgili tüm alanların güncel değeri gösterdiğini doğrula."
+      },
+      {
+        "title": "SwiftUI listesinde satır kimliğini koru",
+        "trigger": "SwiftUI listesi sıralanınca veya filtrelenince seçim yanlış satıra geçtiğinde.",
+        "steps": [
+          "Her satırı verideki kalıcı ve benzersiz kimlikle eşleştir.",
+          "Seçimi ve düzenlenen öğeyi sıra numarası yerine bu kimlikle takip et.",
+          "Listenin başına yeni öğe ekle ve sıralamayı değiştir."
+        ],
+        "check": "Seçimin ve düzenlenen metnin aynı kayda bağlı kaldığını doğrula."
+      },
+      {
+        "title": "Dar pencerede SwiftUI düzenini uyarla",
+        "trigger": "Mac penceresi daralınca uzun başlıklar kesildiğinde veya düğmeler üst üste geldiğinde.",
+        "steps": [
+          "Pencereyi daraltıp ilk taşan öğeyi ve sabit genişlikleri belirle.",
+          "Öncelikli eylemleri görünür tut ve uzun metnin satıra yayılmasına alan bırak.",
+          "Yan yana sığmayan denetimleri dar alanda alt alta yerleştir."
+        ],
+        "check": "En dar desteklenen pencerede uzun Türkçe metinlerle tüm eylemlere erişilebildiğini doğrula."
+      },
+      {
+        "title": "SwiftUI kaydırma takılmalarını incele",
+        "trigger": "SwiftUI listesinde kaydırma sırasında takılma veya gereksiz görünüm güncellemesi olduğunda.",
+        "steps": [
+          "Aynı uzun listeyle kaydırma sırasında hangi görünümlerin yenilendiğini ölç.",
+          "Sık yinelenen sıralama ve biçimlendirme işlerini verinin değiştiği noktaya taşı.",
+          "Her satırın yalnızca kullandığı verideki değişiklikleri izlemesini sağla."
+        ],
+        "check": "Aynı liste ve kaydırma hareketiyle önceki ve sonraki güncelleme sayılarını karşılaştır."
+      },
+      {
+        "title": "SwiftUI düzenleme penceresini seçime bağla",
+        "trigger": "Bir kayıt açıldığında düzenleme penceresi boş geliyor veya önceki kaydı gösteriyorsa.",
+        "steps": [
+          "Pencerenin açık olmasını ve içeriğini aynı seçili kayda bağla.",
+          "Düzenleme taslağını açılan kaydın değerleriyle başlat.",
+          "Kaydetme ve vazgeçme işlemlerinde taslağın ne zaman kalıcı olacağını ayır."
+        ],
+        "check": "İlk kaydı değiştirip vazgeç, ikinci kaydı aç ve taslağın taşınmadığını doğrula."
+      }
+    ]
+  },
+  {
+    "collection": "Web Quality",
+    "recipes": [
+      {
+        "title": "Web sayfasında klavye erişimini denetle",
+        "trigger": "Düğmelere klavye ile ulaşılamadığında veya odak sırası karıştığında.",
+        "steps": [
+          "Sayfayı yalnızca klavyeyle ileri ve geri dolaş.",
+          "Tıklanabilir öğeler için işlevine uygun yerleşik denetimi kullan.",
+          "Odağı görünür tut ve açılan pencere kapandığında odağı açan öğeye döndür."
+        ],
+        "check": "Fare kullanmadan ana işlemi tamamla ve odağın hiçbir adımda kaybolmadığını doğrula."
+      },
+      {
+        "title": "Form hatalarını erişilebilir kıl",
+        "trigger": "Web formunda hatalı alan yalnızca renkle belirtiliyorsa veya ekran okuyucu hatayı duyurmuyorsa.",
+        "steps": [
+          "Her giriş alanını görünür etiketiyle ilişkilendir.",
+          "Hatanın nedenini ve nasıl düzeltileceğini alanın yanında metinle açıkla.",
+          "Hata metnini ilgili alana bağla ve başarısız gönderimde ilk hataya erişim sağla."
+        ],
+        "check": "Geçersiz girdiyle alan adının ve hatanın birlikte okunduğunu, düzeltince uyarının kalktığını sına."
+      },
+      {
+        "title": "Görseller açılırken sayfa kaymasını önle",
+        "trigger": "Web sayfasında görsel veya dinamik içerik belirdiğinde metin ve düğmeler yer değiştiriyorsa.",
+        "steps": [
+          "Kaymanın başladığı anda hangi içeriğin boyut değiştirdiğini ölç.",
+          "Görselin en boy oranını kullanarak ilk çizimde yer ayır.",
+          "Geç gelen dinamik içerik için beklenen boyuta uygun bir alan bırak."
+        ],
+        "check": "Yavaş bağlantıda aynı sayfayı tekrar aç ve metin ile düğmelerin başlangıç konumlarını karşılaştır."
+      },
+      {
+        "title": "Web sayfasının ilk açılışını hızlandır",
+        "trigger": "Web sayfasında ana görsel veya en büyük içerik geç görünüyorsa.",
+        "steps": [
+          "İlk ekranda en büyük içeriği ve görünmesine kadar geçen süreyi ölç.",
+          "Gecikmenin yanıt bekleme, kaynak aktarımı veya çizim aşamasında oluştuğunu belirle.",
+          "Ana görsel geç isteniyorsa erken keşfedilmesini sağla ve ekran boyutuna uygun sürümü seç."
+        ],
+        "check": "Aynı ekran, bağlantı ve önbellek koşullarında birkaç ölçüm yapıp ortanca süreleri karşılaştır."
+      },
+      {
+        "title": "Tıklama sonrası gecikmeyi azalt",
+        "trigger": "Web arayüzünde tıklama veya yazma sonrasında ekran geç tepki verdiğinde.",
+        "steps": [
+          "Geciken etkileşimi tekrarla ve ilk görsel yanıta kadar geçen süreyi ölç.",
+          "Beklemenin olaydan önce, işlem sırasında veya çizimde oluştuğunu ayır.",
+          "Uzun bir işlem engel oluyorsa ilk görsel geri bildirimi öne al ve kalan işi küçük parçalara böl."
+        ],
+        "check": "Aynı girdilerle yanıt süresinin kısaldığını ve hızlı tekrarların kaybolmadığını sına."
+      }
+    ]
+  }
+]

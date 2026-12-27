@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metin Ölçer</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:15px -apple-system,BlinkMacSystemFont,sans-serif;color:#edf5f8;background:#0c1017}
+body{margin:0;display:grid;place-items:center;min-height:100vh;padding:clamp(15px,4vw,40px)}
+main{width:min(100%,650px)}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{margin:0;letter-spacing:-.6px;font-size:24px}
+button{font:inherit;color:#82f0d0;background:#112727;border:1px solid #235049;border-radius:9px;padding:7px 13px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button:hover:enabled{background:#193635}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 14px}
+article{padding:16px;background:#161d27;border:1px solid #26303f;border-radius:14px;color:#aebbd1;font-size:13px}
+strong{display:block;color:#82f0d0;font-size:clamp(22px,5vw,32px);font-variant-numeric:tabular-nums;margin:0 0 6px}
+article:nth-child(2) strong{color:#c3b5ff}article:nth-child(3) strong{color:#ffbc89}
+textarea{display:block;resize:vertical;width:100%;min-height:160px;height:38vh;background:#11161f;border:1px solid #2a3444;border-radius:14px;outline:none;color:#eff5f8;padding:19px;font:16px/1.6 -apple-system,BlinkMacSystemFont,sans-serif}
+textarea:focus{border-color:#438777}textarea::placeholder{color:#8697ad}
+footer{color:#9daabd;font-size:12px;margin:14px 3px}
+@media(max-width:420px){article{padding:11px;font-size:12px}footer{flex-wrap:wrap}}
+</style>
+<main>
+<header><h1>Metin Ölçer</h1><button type="button" id="clear">Temizle</button></header>
+<section aria-live="polite">
+<article><strong id="words">0</strong>Kelime</article>
+<article><strong id="chars">0</strong>Karakter</article>
+<article><strong id="lines">0</strong>Satır</article>
+</section>
+<textarea aria-label="Ölçülecek metin" id="source" placeholder="Buraya metin yaz veya yapıştır…" spellcheck="false" autocorrect="off"></textarea>
+<footer><span id="compact"></span><span id="bytes"></span></footer>
+</main>
+<script>
+const area = document.getElementById("source")
+const clearButton = document.getElementById("clear")
+const wordBreak = new Intl.Segmenter("tr", {granularity:"word"})
+const letters = new Intl.Segmenter("tr", {granularity:"grapheme"})
+const render = (id, value) => document.getElementById(id).textContent = value
+function update() {
+  const text = area.value
+  let words = 0, chars = 0, compact = 0
+  for (const part of wordBreak.segment(text)) if (part.isWordLike) words++
+  for (const {segment} of letters.segment(text)) {
+    chars++
+    if (segment.trim()) compact++
+  }
+  render("words", words)
+  render("chars", chars)
+  render("lines", text ? text.split("\n").length : 0)
+  render("compact", "Boşluksuz " + compact + " karakter")
+  render("bytes", new TextEncoder().encode(text).length + " bayt · UTF-8")
+  clearButton.disabled = !text
+}
+area.value = typeof window.yorungeInput === "string" ? window.yorungeInput : ""
+area.addEventListener("input", update)
+clearButton.addEventListener("click", () => {area.value="";update();area.focus()})
+update()
+</script>
+</html>
